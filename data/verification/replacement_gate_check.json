@@ -1,0 +1,409 @@
+{
+  "gate": "PASS",
+  "checked_at_HKT": "2026-10-26T20:19:01.185897+08:00",
+  "scope": "Only authorised frozen screening/selection reproduction and reserve proposals; no notebook execution.",
+  "notebook_sha256": "50fb465cf188dd434c8b5a72fbeefd743f1a44dc1ddb24a0b891d352e8669595",
+  "copied_cell_sha256": {
+    "13": "9007cf704e6e349a986eb970cb4c7c181a3a90ae824d155cdf3abe3bf0b5b986",
+    "14": "40cad8db6e78eff94d451c867f4fb261f5cda2274cd4ccdd592902fde20ced41"
+  },
+  "source_hashes": {
+    "data/processed/cedd2020_dsm_core_0p5m.tif": "8878268e4829e751aa2ef72747ce613fc19eecbb2195f03385889c9d0dba899c",
+    "data/processed/cedd2020_dtm_core_0p5m.tif": "59da4f8a184e5f5d4080855172216214902c750676ce9929561a9d0d02238814",
+    "data/processed/cedd2020_dsm_acq_0p5m.tif": "2fb7e93e018db6b3da660856b9102bc75a3b606b2a69abff30ccd3582ac14a8c",
+    "data/processed/cedd2020_dtm_acq_0p5m.tif": "5a1ef46191bec91c2cd41f02fd844de47c400e8940b04c28c5395266bd847e96"
+  },
+  "snapshot_hashes": {
+    "ped_snapshot": "95fb5cbf4ffd9dfb68b21d90ccadea088372f42f6b3ffbdc5e9f6d7ee7879050",
+    "ped_schema": "eb4606c95e7f40f6243ca6f9f233c79af2c71978b50046c82e7f000a72684a28",
+    "building_snapshot": "601f1a8133cbb383da83d3639ecb1381590c55314f0be8c809ee4218d15f3b0d",
+    "building_schema": "db9952b0f26696ba3c70da191a5edc51bbb4d5d3c2152315ef8fe1a5bd1c3838"
+  },
+  "expected_A_pools": {
+    "low": 6169,
+    "roof": 529,
+    "edge": 12882
+  },
+  "observed_A_pools": {
+    "low": 6169,
+    "roof": 529,
+    "edge": 12882
+  },
+  "expected_B_pools": {
+    "open": 13,
+    "narrow": 35,
+    "contrast": 68
+  },
+  "observed_B_pools": {
+    "open": 13,
+    "narrow": 35,
+    "contrast": 68
+  },
+  "selection_gate": "PASS",
+  "selected_count": 30,
+  "selected_matches": [
+    {
+      "point_id": "A_low_01",
+      "group": "A",
+      "category": "low",
+      "x": "835519.75",
+      "y": "820052.25",
+      "lon": "114.1696119",
+      "lat": "22.3194744",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_low_02",
+      "group": "A",
+      "category": "low",
+      "x": "835267.75",
+      "y": "819822.25",
+      "lon": "114.1671661",
+      "lat": "22.3173973",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_low_03",
+      "group": "A",
+      "category": "low",
+      "x": "835719.75",
+      "y": "819804.25",
+      "lon": "114.1715531",
+      "lat": "22.3172349",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_low_04",
+      "group": "A",
+      "category": "low",
+      "x": "835735.75",
+      "y": "820272.25",
+      "lon": "114.1717083",
+      "lat": "22.3214612",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_low_05",
+      "group": "A",
+      "category": "low",
+      "x": "835275.75",
+      "y": "820232.25",
+      "lon": "114.1672435",
+      "lat": "22.3210998",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_roof_01",
+      "group": "A",
+      "category": "roof",
+      "x": "835503.75",
+      "y": "819844.25",
+      "lon": "114.1694567",
+      "lat": "22.3175961",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_roof_02",
+      "group": "A",
+      "category": "roof",
+      "x": "835719.75",
+      "y": "820028.25",
+      "lon": "114.1715531",
+      "lat": "22.3192578",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_roof_03",
+      "group": "A",
+      "category": "roof",
+      "x": "835497.75",
+      "y": "820234.25",
+      "lon": "114.1693982",
+      "lat": "22.3211180",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_roof_04",
+      "group": "A",
+      "category": "roof",
+      "x": "835369.75",
+      "y": "820074.25",
+      "lon": "114.1681560",
+      "lat": "22.3196730",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_roof_05",
+      "group": "A",
+      "category": "roof",
+      "x": "835627.75",
+      "y": "820190.25",
+      "lon": "114.1706601",
+      "lat": "22.3207207",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_edge_01",
+      "group": "A",
+      "category": "edge",
+      "x": "835375.75",
+      "y": "819924.25",
+      "lon": "114.1682143",
+      "lat": "22.3183185",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_edge_02",
+      "group": "A",
+      "category": "edge",
+      "x": "835631.75",
+      "y": "819916.25",
+      "lon": "114.1706990",
+      "lat": "22.3182463",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_edge_03",
+      "group": "A",
+      "category": "edge",
+      "x": "835267.75",
+      "y": "819974.25",
+      "lon": "114.1671660",
+      "lat": "22.3187699",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_edge_04",
+      "group": "A",
+      "category": "edge",
+      "x": "835385.75",
+      "y": "820272.25",
+      "lon": "114.1683111",
+      "lat": "22.3214611",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "A_edge_05",
+      "group": "A",
+      "category": "edge",
+      "x": "835267.75",
+      "y": "820120.25",
+      "lon": "114.1671659",
+      "lat": "22.3200884",
+      "route_id": "",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_open_01",
+      "group": "B",
+      "category": "open",
+      "x": "835508.435",
+      "y": "820045.703",
+      "lon": "114.1695020",
+      "lat": "22.3194153",
+      "route_id": "240007067",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_open_02",
+      "group": "B",
+      "category": "open",
+      "x": "835310.211",
+      "y": "820259.939",
+      "lon": "114.1675780",
+      "lat": "22.3213499",
+      "route_id": "240006336",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_open_03",
+      "group": "B",
+      "category": "open",
+      "x": "835548.720",
+      "y": "819820.737",
+      "lon": "114.1698931",
+      "lat": "22.3173838",
+      "route_id": "240007746",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_open_04",
+      "group": "B",
+      "category": "open",
+      "x": "835629.243",
+      "y": "820220.124",
+      "lon": "114.1706745",
+      "lat": "22.3209905",
+      "route_id": "240007210",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_open_05",
+      "group": "B",
+      "category": "open",
+      "x": "835696.772",
+      "y": "819973.565",
+      "lon": "114.1713301",
+      "lat": "22.3187639",
+      "route_id": "240007972",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_narrow_01",
+      "group": "B",
+      "category": "narrow",
+      "x": "835305.629",
+      "y": "819882.121",
+      "lon": "114.1675337",
+      "lat": "22.3179380",
+      "route_id": "240006366",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_narrow_02",
+      "group": "B",
+      "category": "narrow",
+      "x": "835361.883",
+      "y": "820112.352",
+      "lon": "114.1680796",
+      "lat": "22.3200171",
+      "route_id": "240007842",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_narrow_03",
+      "group": "B",
+      "category": "narrow",
+      "x": "835459.427",
+      "y": "819920.565",
+      "lon": "114.1690264",
+      "lat": "22.3182852",
+      "route_id": "240006102",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_narrow_04",
+      "group": "B",
+      "category": "narrow",
+      "x": "835563.436",
+      "y": "819941.084",
+      "lon": "114.1700359",
+      "lat": "22.3184706",
+      "route_id": "240006215",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_narrow_05",
+      "group": "B",
+      "category": "narrow",
+      "x": "835451.686",
+      "y": "820131.199",
+      "lon": "114.1689512",
+      "lat": "22.3201874",
+      "route_id": "240008105",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_contrast_01",
+      "group": "B",
+      "category": "contrast",
+      "x": "835678.364",
+      "y": "819857.416",
+      "lon": "114.1711514",
+      "lat": "22.3177150",
+      "route_id": "240006052",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_contrast_02",
+      "group": "B",
+      "category": "contrast",
+      "x": "835390.807",
+      "y": "819814.522",
+      "lon": "114.1683605",
+      "lat": "22.3173276",
+      "route_id": "240006456",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_contrast_03",
+      "group": "B",
+      "category": "contrast",
+      "x": "835389.017",
+      "y": "820002.285",
+      "lon": "114.1683430",
+      "lat": "22.3190232",
+      "route_id": "240006065",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_contrast_04",
+      "group": "B",
+      "category": "contrast",
+      "x": "835394.445",
+      "y": "820229.156",
+      "lon": "114.1683956",
+      "lat": "22.3210720",
+      "route_id": "240007103",
+      "match": "PASS"
+    },
+    {
+      "point_id": "B_contrast_05",
+      "group": "B",
+      "category": "contrast",
+      "x": "835592.360",
+      "y": "820041.521",
+      "lon": "114.1703166",
+      "lat": "22.3193776",
+      "route_id": "240007302",
+      "match": "PASS"
+    }
+  ],
+  "coordinate_comparison": "Exact Section 8 published precision: A x/y 2 dp, B x/y 3 dp; WGS84 7 dp. No rounding changes or coordinate transforms are applied to the frozen point set.",
+  "excluded_ids": [
+    "B_open_03"
+  ],
+  "retained_B_ids": [
+    "B_open_01",
+    "B_open_02",
+    "B_open_04",
+    "B_open_05",
+    "B_narrow_01",
+    "B_narrow_02",
+    "B_narrow_03",
+    "B_narrow_04",
+    "B_narrow_05",
+    "B_contrast_01",
+    "B_contrast_02",
+    "B_contrast_03",
+    "B_contrast_04",
+    "B_contrast_05"
+  ],
+  "reserve_count": 2,
+  "reserve_ids": [
+    "B_open_route240006161_path0_chainage5",
+    "B_open_route240007810_path0_chainage5"
+  ],
+  "exhaustion": [],
+  "reserve_order": "CSV excluded-point order, then ranks 1 and 2; all original non-excluded B points including pending points are retained constraints. Earlier reserves also constrain later reserves. A/B cross-group spacing is not imposed, matching the original within-group rule.",
+  "candidate_elevation_values_exported": false,
+  "resampling_executed": false,
+  "delta_z_or_error_statistics_executed": false,
+  "svf_executed": false,
+  "point_swaps_applied": false,
+  "interpretation": "Proposals only. Reserves have not been imagery-checked and require user approval before any substitution."
+}

@@ -1,0 +1,44 @@
+panel,series,x,value,ci_low,ci_high,n,source
+a,domain_sunlit_pct_June,0.5,0.0,,,,shade_metrics_v2.csv
+a,domain_sunlit_pct_June,1.0,7.118931943714625,,,,shade_metrics_v2.csv
+a,domain_sunlit_pct_June,5.0,24.579328230458056,,,,shade_metrics_v2.csv
+a,domain_sunlit_pct_June,30.0,77.74836851435165,,,,shade_metrics_v2.csv
+a,domain_sunlit_pct_December,0.5,0.0,,,,shade_dec_metrics.csv
+a,domain_sunlit_pct_December,1.0,12.962398227196225,,,,shade_dec_metrics.csv
+a,domain_sunlit_pct_December,5.0,51.00440140877322,,,,shade_dec_metrics.csv
+a,domain_sunlit_pct_December,30.0,259.9412860800936,,,,shade_dec_metrics.csv
+a,domain_sunlit_pct_June_5m_on_0p5m_grid,5.0,10.189984961687715,,,,hybrid_metrics.csv (hybrid_00pct)
+b,rho_SVF (S)_all_points,1.0,0.7857142857142857,0.4207504887953076,0.9309090909090908,15.0,svf_metrics_ci.csv
+b,rho_SVF (S)_all_points,5.0,-0.1142857142857142,-0.6855719318378948,0.5426704410952415,15.0,svf_metrics_ci.csv
+b,rho_SVF (S)_all_points,30.0,0.1214285714285714,-0.5027427353621462,0.6350445618421582,15.0,svf_metrics_ci.csv
+b,rho_Shade (June)_all_points,1.0,0.8860889883220747,0.6450860468029882,0.982634911658611,15.0,shade_metrics_v2.csv
+b,rho_Shade (June)_all_points,5.0,0.2734674860116581,-0.3404057535948451,0.7755651072582155,15.0,shade_metrics_v2.csv
+b,rho_Shade (June)_all_points,30.0,0.1865725614474027,-0.2674605640222938,0.6073623006404762,15.0,shade_metrics_v2.csv
+b,rho_SVF (S)_relocated,5.0,0.6678571428571428,0.1599617486338798,0.8838475499092558,15.0,svf_metrics_ci.csv
+b,rho_Shade (June)_relocated,5.0,0.4267693902938972,-0.1391617483112305,0.8350831930867544,15.0,shade_metrics_v2.csv
+c,top5_most_shaded_overlap_June,1.0,4.0,,,,shade_metrics_v2.csv
+c,top5_most_shaded_overlap_June,5.0,2.0,,,,shade_metrics_v2.csv
+c,top5_most_shaded_overlap_June,30.0,1.0,,,,shade_metrics_v2.csv
+c,top5_most_shaded_overlap_December,1.0,4.0,,,,shade_dec_metrics.csv
+c,top5_most_shaded_overlap_December,5.0,2.0,,,,shade_dec_metrics.csv
+c,top5_most_shaded_overlap_December,30.0,2.0,,,,shade_dec_metrics.csv
+c,regret_most_shaded_k5_pct_June,1.0,15.277777777777787,,,,regret_existing.csv
+c,regret_most_shaded_k5_pct_June,5.0,27.777777777777786,,,,regret_existing.csv
+c,regret_most_shaded_k5_pct_June,30.0,36.11111111111111,,,,regret_existing.csv
+c,regret_most_shaded_k5_pct_December,1.0,0.0,,,,regret_existing.csv
+c,regret_most_shaded_k5_pct_December,5.0,0.0,,,,regret_existing.csv
+c,regret_most_shaded_k5_pct_December,30.0,7.058823529411775,,,,regret_existing.csv
+d,regret_B15_all_5m_on_0p5m_grid,0.0,23.61111111111111,,,,hybrid_fair_metrics.csv
+d,regret_B15_morphology,5.0,13.888888888888893,,,,hybrid_fair_metrics.csv
+d,regret_B15_random_mean_min_max,5.0,27.361111111111107,22.22222222222223,40.27777777777778,20.0,hybrid_fair_metrics.csv
+d,regret_B15_morphology,10.0,13.888888888888893,,,,hybrid_fair_metrics.csv
+d,regret_B15_random_mean_min_max,10.0,27.84722222222222,11.111111111111114,40.27777777777778,20.0,hybrid_fair_metrics.csv
+d,regret_B15_morphology,20.0,13.888888888888893,,,,hybrid_fair_metrics.csv
+d,regret_B15_random_mean_min_max,20.0,30.0,20.833333333333343,41.66666666666666,20.0,hybrid_fair_metrics.csv
+d,regret_R200_all_5m_on_0p5m_grid,0.0,4.2763157894736885,,,,hybrid_fair_metrics.csv
+d,regret_R200_morphology,5.0,4.60526315789474,,,,hybrid_fair_metrics.csv
+d,regret_R200_random_mean_min_max,5.0,4.424342105263163,3.947368421052637,5.263157894736843,20.0,hybrid_fair_metrics.csv
+d,regret_R200_morphology,10.0,3.618421052631586,,,,hybrid_fair_metrics.csv
+d,regret_R200_random_mean_min_max,10.0,4.506578947368425,3.618421052631586,5.592105263157895,20.0,hybrid_fair_metrics.csv
+d,regret_R200_morphology,20.0,1.644736842105277,,,,hybrid_fair_metrics.csv
+d,regret_R200_random_mean_min_max,20.0,4.572368421052635,2.6315789473684315,7.236842105263172,20.0,hybrid_fair_metrics.csv

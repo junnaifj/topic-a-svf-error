@@ -1,0 +1,63 @@
+{
+  "crs": "EPSG:2326",
+  "bounds_order": [
+    "west",
+    "south",
+    "east",
+    "north"
+  ],
+  "bounds": [
+    835017.5,
+    819532.5,
+    836007.5,
+    820522.5
+  ],
+  "size_m": {
+    "width": 990,
+    "height": 990
+  },
+  "origin_convention": "upper-left pixel edge; east-positive x, north-positive y",
+  "origin": [
+    835017.5,
+    820522.5
+  ],
+  "core_origin": [
+    835257.5,
+    820282.5
+  ],
+  "core_bounds": [
+    835257.5,
+    819783.5,
+    835759.0,
+    820282.5
+  ],
+  "requested_buffer_m": 240,
+  "realised_buffers_m": {
+    "west": 240.0,
+    "north": 240.0,
+    "east": 248.5,
+    "south": 251.0
+  },
+  "rounding": "Hold west/north edges fixed; round width/height upwards to multiples of 30 m",
+  "resolutions_m": [
+    0.5,
+    1,
+    5,
+    30
+  ],
+  "mosaic_bounds": [
+    [
+      834500.0,
+      819200.0,
+      836750.0,
+      821000.0
+    ],
+    [
+      834500.0,
+      819200.0,
+      836750.0,
+      821000.0
+    ]
+  ],
+  "largest_fitting_buffer_on_30m_phase_m": 570
+}

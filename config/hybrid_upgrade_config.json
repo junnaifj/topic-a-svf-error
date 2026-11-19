@@ -1,0 +1,30 @@
+{
+  "purpose": "Targeted-upgrade preliminary (Aim 5): does upgrading only the DSM around decision points recover the 0.5 m shade ranking?",
+  "strategies": {
+    "a": "all 5 m (5 m block-mean DSM; scored both as the native 5 m run and as hybrid_00pct = same 5 m surface on the 0.5 m grid)",
+    "b": "all 0.5 m (reference)",
+    "c": "5 m everywhere + 0.5 m reference cells spliced in on priority 5 m blocks covering 5/10/20% of the domain"
+  },
+  "base_dsm": "data/processed/pre_svf/dsm_5m.tif",
+  "reference_dsm": "data/processed/pre_svf/dsm_0p5m.tif",
+  "upsampling": "nearest: each 5 m block-mean value (src/p5_block_mean.block_mean, as used for dsm_5m.tif) copied to its 10 x 10 cells of the 0.5 m grid",
+  "splice_unit": "whole 5 m blocks (10 x 10 reference cells), so block edges coincide with the 5 m grid",
+  "priority_rule": "observer proximity: rank every 5 m block by the distance from its centre to the nearest of the 15 B points (ascending; ties by row, col) and upgrade blocks in that order until the target share of the domain area is reached. Uses only decision locations, not the 0.5 m data (no oracle).",
+  "domain_area_basis": "full computational domain 990 m x 990 m = 0.9801 km2 (198 x 198 blocks)",
+  "target_shares": [0.0, 0.05, 0.10, 0.20],
+  "tags": {"0.0": "hybrid_00pct", "0.05": "hybrid_05pct", "0.1": "hybrid_10pct", "0.2": "hybrid_20pct"},
+  "output_dir": "data/processed/shade/{tag}/",
+  "dsm_name": "dsm_{tag}.tif",
+  "mask_name": "upgrade_mask_{tag}.tif",
+  "shade_run": "UMEP Daily Shadow Pattern, 2026-06-21, UTC+8, 30 min, no vegetation, no wall shadows (same as config/shade_run_config.json); headless re-execution of the unchanged plugin functions via scripts/umep_shadow_headless.py, validated bit-identical against the GUI runs",
+  "buried_rule": "same as src/pre_svf.observers(): buried when hybrid DSM at the point > dtm05 + 1.5 m",
+  "regret": {"k": 5, "benefit_primary": "shaded fraction (1 - sunlit) at the 0.5 m reference; choose the k most-shaded points", "benefit_secondary": "sunlit fraction at the reference; choose the k least-shaded points (intervention siting)", "formula": "100 * (sum B over reference-best k - sum B over model-chosen k) / sum B over reference-best k", "ties": "stable sort by point_id"},
+  "prices_illustrative": {
+    "note": "Illustrative unit prices from the evidence table (docs: industry_cost_value_evidence_2026-10-29). Ignore minimum order charges, processing and licensing; not quotes.",
+    "vexcel_up42_5p5cm_eur_per_km2": 178,
+    "vexcel_up42_15cm_eur_per_km2": 45,
+    "usgs_neea_ql1_usd_per_mi2_fy2011": 547.30,
+    "usgs_neea_ql2_usd_per_mi2_fy2011": 334.48,
+    "km2_per_mi2": 2.589988
+  }
+}

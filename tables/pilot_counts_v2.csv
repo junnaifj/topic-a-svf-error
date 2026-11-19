@@ -1,0 +1,13 @@
+class,res_m,S_n,F_n,F_buried_count,F_status
+open,0.5,5,5,0,defined
+open,1,5,4,1,defined
+open,5,5,2,3,defined
+open,30,5,0,5,undefined
+narrow,0.5,5,5,0,defined
+narrow,1,5,4,1,defined
+narrow,5,5,1,4,defined
+narrow,30,5,0,5,undefined
+contrast,0.5,5,5,0,defined
+contrast,1,5,4,1,defined
+contrast,5,5,1,4,defined
+contrast,30,5,0,5,undefined

@@ -1,0 +1,27 @@
+{
+  "title": "Public export hash manifest",
+  "see_also": "data/verification/PUBLIC_EXPORT_PROVENANCE.md",
+  "note": "Current sha256 values of the published files listed here. Historical hashes and true/false flags inside data/verification/svf_integrity.json and data/verification/pilot_v1_qa.json are frozen evidence of the private originals and must not be read as a live check of this export. Original computations were not rerun. Local raw rasters listed in the frozen integrity record are absent from the public tree by design. The published verification CSV differs from the private original only by omitting the checked_by identity column.",
+  "public_file_sha256": {
+    "README.md": "45820d7acf08f1a5fadd71f57b9553378d6e3aa4f47e1ff84990f20f10cb6b98",
+    "data/verification/PUBLIC_EXPORT_PROVENANCE.md": "9cfd6257e5961f1d92b80d11a03bc844a69b1d76fabaefd541dd811799ab1649",
+    "data/verification/README.md": "23090c09ea345d3bc0fa9171178c86fb167b9dbdcebc9433d5ca7b0b448cdae2",
+    "data/verification/checkpoints_verification.csv": "e96d4110f60ed41a84b0bf2853a02a0864eeca36c58132ce14811e4ade4ecc15",
+    "data/verification/svf_integrity.json": "80396e14fd633855540bdc7e5dffcfe674bdf3b0dfba660d200e6dfe9e00f71a",
+    "data/verification/pilot_v1_qa.json": "00b2924b5be77ed4da923887127f334809926e41c92f20b6cd359814644e04ca",
+    "docs/svf_methods.md": "a4e55c7d70f290e9846ed382cb355191a20a4ca6688fd1b8aa8c1b7588f657c6",
+    "docs/heldout_upgrade_test_record.md": "b459a40882632433446dc30b921a468fc2a8fb07c3597a4ffbd0bf37ce6a164e",
+    "figures/figure2/README.md": "f49c87a4ece5744982c3ec2bdddc89fae26f09c55a05b3fe392681b0f8eb486c",
+    "figures/workflow/make_phd_workflow.py": "623f5d4621c4b60918861953a5f00622a58abfbda326fe5fc9ebf98cfec744a5",
+    "scripts/make_figure2_pilot_v1.py": "cf8067999f9a51287f9d759d6469312972bded625089e4bb877239a14332abe0",
+    "src/svf_report.py": "89bd5da679cae785c7d4d23d03012230c992e0cf7746b538c264a8b51985c491",
+    "src/pilot_figure.py": "b42b1f1f889e4196d97ecbcd17a025f7a04412bb74a10c6a7ee5e4a640f8cc9d",
+    "tables/README.md": "9c3152a81d11e1360d31fd0fae0f57050758ed010ce0682fb5edd35389e3bcea"
+  },
+  "frozen_private_original_sha256": {
+    "data/verification/checkpoints_verification.csv": "77fbd2cbf49aa73a4da9847cb6be37f30af82a1ae91d268882014707a79d27b0",
+    "data/verification/README.md": "03786d368a6a0baff31cb4e84ca34ef9a0ade2df0bce5a2504f34aeed2132ccf",
+    "README.md": "e84079801f9c5d8433d1e1de22983054f72b00cfdf647bb9373b6e10806b7956",
+    "scripts/make_figure2_pilot_v1.py": "d89be2ef06f318766e9313b305d18a4db8a353df399baf0aa17da2de6b47037f"
+  }
+}

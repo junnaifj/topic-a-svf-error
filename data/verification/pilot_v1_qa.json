@@ -1,0 +1,57 @@
+{
+  "public_export_notice": "The hash values and true/false flags in this file are frozen evidence from the private original audit. They are not a live assertion that the published export is byte-identical to those originals. The public export differs only in documentation and metadata, as described in data/verification/PUBLIC_EXPORT_PROVENANCE.md and data/verification/public_export_manifest.json. Original computations were not rerun. Local raw rasters listed here are absent from the public tree by design. The baseline_commit value names a local pre-publication revision that is not part of public Git history; it is retained only as historical evidence.",
+  "baseline_commit": "acb4d6c",
+  "S_point_records_exactly_unchanged": true,
+  "S_summary_means_and_n_exactly_unchanged": true,
+  "all_120_point_records_preserved": true,
+  "buried_F_records_used_in_statistics": 0,
+  "F_n_by_resolution_and_class": {
+    "0.5": {
+      "open": 5,
+      "narrow": 5,
+      "contrast": 5
+    },
+    "1": {
+      "open": 4,
+      "narrow": 4,
+      "contrast": 4
+    },
+    "5": {
+      "open": 2,
+      "narrow": 1,
+      "contrast": 1
+    },
+    "30": {
+      "open": 0,
+      "narrow": 0,
+      "contrast": 0
+    }
+  },
+  "F_30m_is_undefined": true,
+  "P5_120_samples_match_saved_audit_to_printed_precision": true,
+  "full_core_metrics_match_saved_P5_to_1e_12": true,
+  "protected_files_unchanged": 104,
+  "table_1_rows": 36,
+  "table_2_rows": 12,
+  "input_sha256": {
+    "notebooks/01_dem_resample_compare.ipynb": "50fb465cf188dd434c8b5a72fbeefd743f1a44dc1ddb24a0b891d352e8669595",
+    "notebooks/02_pre_svf_setup.ipynb": "73b15a33b2c122650e819d2f04f9cb80c7e7704f2d0e8e1af6c484e8bf28832c",
+    "data/verification/checkpoints_verification.csv": "77fbd2cbf49aa73a4da9847cb6be37f30af82a1ae91d268882014707a79d27b0",
+    "data/verification/svf_points.csv": "9997db9a454f1900bf21744e5a426fe26f45bc8a9055f844e884afab29b8d19b",
+    "data/processed/cedd2020_dsm_core_0p5m.tif": "8878268e4829e751aa2ef72747ce613fc19eecbb2195f03385889c9d0dba899c"
+  },
+  "figure_files": {
+    "pilot_figure_v1.png": {
+      "bytes": 1156470,
+      "sha256": "b0727b635227a40939868b1598c8495b9ee7f7c705d95d99631f9c4ecbcb8e75"
+    },
+    "pilot_figure_v1.svg": {
+      "bytes": 596541,
+      "sha256": "fc60b6c01a4a4ba2c8ff910d90261d5be0c9c75c2a585285bb91fd6e96160ea4"
+    },
+    "pilot_figure_v1.pdf": {
+      "bytes": 174983,
+      "sha256": "a71a85ee4eebd7e7040826fa121639615d6581a3e187207d6cd3f640ea3b7d6f"
+    }
+  }
+}

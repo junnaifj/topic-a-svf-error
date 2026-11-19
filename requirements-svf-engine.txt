@@ -1,0 +1,3 @@
+# Standalone numerical engine; QGIS and numba are not required.
+numpy==2.3.5
+rasterio==1.5.2

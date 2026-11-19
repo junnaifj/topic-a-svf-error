@@ -1,0 +1,44 @@
+{
+  "purpose": "Shade-run protocol: does the B-point sunlit-fraction ranking survive DSM coarsening?",
+  "umep_tool": "UMEP > Solar radiation > Daily Shadow Pattern (QGIS GUI), surface DSM only",
+  "date": "2026-12-21",
+  "utc_offset_h": 8,
+  "dst": 0,
+  "umep_time_interval_min": 30,
+  "window_local": [
+    "09:00",
+    "17:00"
+  ],
+  "window_inclusive": true,
+  "expected_steps_in_window": 17,
+  "vegetation": false,
+  "wall_shadows": false,
+  "resolutions_m": [
+    0.5,
+    1,
+    5,
+    30
+  ],
+  "resolution_tags": {
+    "0.5": "0p5m",
+    "1": "1m",
+    "5": "5m",
+    "30": "30m"
+  },
+  "reference_res_m": 0.5,
+  "dsm_inputs": "data/processed/pre_svf/dsm_{tag}.tif",
+  "points": "data/verification/observers_pre_svf.csv",
+  "buried_column": "buried_{res_label}",
+  "umep_output_dir": "data/processed/shade_dec/{tag}/",
+  "umep_step_pattern": "Shadow_YYYYMMDD_HHMM_LST.tif",
+  "umep_fraction_pattern": "shadow_fraction_on_YYYYMMDD.tif",
+  "umep_value_convention": "1 = sunlit, 0 = shade (UMEP shadowingfunctions: sh = 1 - shadow)",
+  "domain_mean_extent": "core_bounds from config/domain_spec.json",
+  "top_k": 5,
+  "top_k_min_valid": 10,
+  "outputs": {
+    "points_csv": "tables/shade_dec_points.csv",
+    "metrics_csv": "tables/shade_dec_metrics.csv",
+    "figure_dir": "figures/shade_dec/"
+  }
+}

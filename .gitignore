@@ -27,3 +27,53 @@ __pycache__/
 /data/raw/cedd/dsm/
 /data/raw/cedd/dtm/
 /data/raw/cedd/extracted/
+
+# Desktop imagery screenshots remain local and are never committed.
+/data/verification/screenshots/
+
+# Pre-SVF rasters and generated diagnostic tables remain local.
+/data/processed/pre_svf/
+# Existing GDAL sidecars are local display metadata, not analysis inputs.
+/data/processed/*.tif.aux.xml
+# Previously tracked figures remain on disk but are no longer versioned.
+/figures/processing_overview.png
+/figures/qa_overview.png
+
+# Standalone SVF environment and numerical caches.
+/.venv-svf/
+/data/processed/svf_sf/
+
+# Pilot figure PNG exports remain local.
+/figures/pilot_figure_v1.png
+
+# Context maps: publish vector/PDF outputs only; all photo material remains local.
+/materials_local/
+/figures/context/**
+!/figures/context/**/
+!/figures/context/**/*.pdf
+!/figures/context/**/*.svg
+
+# Shade run: UMEP shadow rasters and shade figures remain local.
+/data/processed/shade/
+/figures/shade/
+
+# Winter-solstice shade outputs remain local.
+/data/processed/shade_dec/
+/figures/shade_dec/
+
+# Private working notes (local only, never versioned).
+/_private/
+
+# Later study-area and pilot PNG exports remain local; PDF/SVG may be committed.
+/figures/figure1a_prd_locator_v2.png
+/figures/figure1b_ozp_core_v2.png
+/figures/figure1c_checkpoints_v2.png
+/figures/figure2/box_original_2026-10-29/figure2_pilot_v1.png
+/figures/figure2/figure2_pilot_v1.png
+/figures/mongkok_boundary_map_v1.png
+/figures/pilot_fig3a_dsm_grids_v4.png
+/figures/pilot_fig3b_line_charts_v4.png
+/figures/pilot_figure_v2.png
+/figures/pilot_figure_v3.png
+/figures/learning_core_layers.png
+/figures/panel_c_dsvf.png

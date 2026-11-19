@@ -1,0 +1,28 @@
+{
+  "purpose": "Fair targeted-upgrade test (Aim 5 pilot): choose 0.5 m upgrade blocks from coarse (5 m) street morphology only, with no checkpoint locations and no 0.5 m-vs-5 m shade comparison, and evaluate on held-out points against a random-block baseline.",
+  "base_dsm": "data/processed/pre_svf/dsm_5m.tif",
+  "reference_dsm": "data/processed/pre_svf/dsm_0p5m.tif",
+  "dtm_0p5m": "data/processed/pre_svf/dtm_0p5m.tif",
+  "coarse_dtm": "valid-only block mean (src/p5_block_mean.block_mean) of dtm_0p5m to 5 m, i.e. the coarse DTM a city would hold",
+  "morphology_rule": {
+    "name": "hw_proxy",
+    "ndsm5": "nDSM5 = DSM5 - DTM5 per 5 m block",
+    "window_blocks": 5,
+    "window_note": "5 x 5 blocks = 25 m x 25 m centred on the block; truncated at the domain edge",
+    "H": "H = max(P90 of nDSM5 in the window - nDSM5 of the block, 0)  [local canyon depth above the block, m]",
+    "open_threshold_m": 3.0,
+    "W": "W = max(25 m * n_open / 25, 5 m) with n_open = number of window blocks with nDSM5 <= open_threshold_m  [equivalent open width across the window, m]",
+    "score": "S = H / W; blocks ranked by S descending, ties row-major (stable)",
+    "uses": "5 m DSM and 5 m DTM only; no checkpoint locations, no 0.5 m data, no shade output"
+  },
+  "random_baseline": {"n_seeds": 20, "seed_base": 20261100, "rule": "uniform random choice of blocks without replacement, same number of blocks as the morphology rule"},
+  "target_shares": [0.05, 0.10, 0.20],
+  "eval_points": {
+    "B": "15 B checkpoints (data/verification/observers_pre_svf.csv); none used in selection",
+    "R": {"n": 200, "seed": 20261029, "rule": "random 0.5 m cells in the reporting core with DSM05 - DTM05 <= 1.5 m (outdoor), without replacement; observer at cell centre, z = DTM05 + 1.5 m"}
+  },
+  "shade_run": "same as config/shade_run_config.json (2026-06-21, UTC+8, 30 min, 09:00-17:00 inclusive = 17 steps, no vegetation, no wall shadows); unchanged UMEP functions via scripts/umep_shadow_headless.load_umep; step rasters captured in memory as float32 (identical to the saved GeoTIFF values) and averaged over the window",
+  "k": {"B": 5, "R_top5": 5, "R_top10pct": 20},
+  "bootstrap": {"n_boot": 10000, "seed": 20260621, "note": "CIs only for single (non-random-selection) models"},
+  "output_dir": "data/processed/shade/fair_upgrade/{tag}/"
+}
