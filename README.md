@@ -1,196 +1,140 @@
-# Topic A: elevation and 3D geometry effects on sky view factor
+# Mong Kok pilot: 3D surface resolution, shade and sky view factor
 
-## Research question
+Jia Fu
 
-How do elevation-grid resolution and 3D city-model geometry or
-level-of-detail differences affect sky view factor (SVF), and potentially shade?
+This repository holds a completed pilot for a UNSW PhD project. It tests how 3D surface resolution affects street-level shade, sky view factor (SVF) and fixed-budget site selection in Mong Kok, Hong Kong. The reporting core is approximately 0.25 km² (snapped extent 501.5 × 499.0 m; 250,248.5 m²).
 
-SVF describes how much of the sky is visible from a location.
-Buildings, terrain and vegetation can obstruct that view.
+The native 0.5 m CEDD 2020 LiDAR DSM is the high-resolution reference. Coarser surfaces at 1 m, 5 m and 30 m are valid-only block means of that DSM. Comparisons are therefore resolution and representation differences relative to the 0.5 m surface.
 
 ## Status
 
-Round 3 data are prepared: local CEDD 2020 DSM/DTM mosaics, acquisition/core
-clips, nDSM and small samples have been generated. All acceptance checks pass.
-DSM ≥ DTM − 0.3 m for **99.99520%** of valid core pixels (required >99%).
-There are **48 core pixels below −0.3 m**, mapped in the QA figure. Strict
-DSM ≥ DTM and the full negative-difference distribution are reported without
-being acceptance gates. nDSM negatives alone are clamped to zero and counted.
-A Mong Kok pilot has calculated sky view factor (SVF) and shade metrics from
-the prepared DSM resolutions (0.5 m, 1 m, 5 m and 30 m). Tabular results are in
-[`tables/`](tables/), including `table_1_dsm_errors.csv`, `table_2_svf.csv`,
-`table_3_svf_screening.csv`, `svf_metrics_ci.csv` and the shade metric tables.
-Pilot figures are kept locally as PNG and may be inspected as PDF or SVG under
-`figures/`. Raw rasters remain local under the publishing safeguard.
+The Mong Kok pilot is complete in this repository. Raster preparation, quality-assurance checks, SVF, June and December shade, and a held-out targeted-upgrade test have been run. Tabular results are in [`tables/`](tables/). Vector and PDF figures are in [`figures/`](figures/). Large raw CEDD LiDAR ZIP archives and derived GeoTIFFs are gitignored and are not stored in this public tree.
 
-Reproduce rasters, reports and the figure with one command from this repo:
+Raster quality assurance: **PASS**. DSM ≥ DTM − 0.3 m for **99.995205%** of jointly valid core pixels (acceptance requires more than 99%). **48** core pixels lie below −0.3 m. See [`docs/RASTER_QA.md`](docs/RASTER_QA.md) and [`reports/raster_qa.json`](reports/raster_qa.json).
 
-```bash
-.venv/bin/python scripts/prepare_cedd_rasters.py
-```
+## What the pilot tests
 
-The command exits 0 if acceptance checks pass, or 1 on failure. See
-[raster QA](docs/RASTER_QA.md), [machine-readable QA](reports/raster_qa.json)
-and [overview figure](figures/qa_overview.png).
+1. **Elevation representation.** How block-mean coarsening changes DSM heights on the full core and at 15 surface-diagnostic (A) and 15 footway (B) checkpoints.
+2. **Sky view factor.** How those surfaces change SVF at the 15 B checkpoints, under a surface scenario (S) and a fixed-height pedestrian scenario (F; observer at DTM + 1.5 m).
+3. **Street-level shade.** How coarsening changes June and December sunlit fractions (UMEP Daily Shadow Pattern; 09:00–17:00; 30-minute steps) and the ranking of the most shaded checkpoints.
+4. **Fixed-budget site selection.** Whether a morphology-only rule can choose 5 m blocks for a 0.5 m upgrade, at equal area, and improve held-out shade decisions.
 
-For a fresh checkout, place the 18 extracted source GeoTIFFs under
-`data/raw/cedd/extracted/{dsm,dtm}/<tile>/`, then create the environment:
+Checkpoints were purposively selected (five points in each A class: low, roof, edge; five in each B class: open, narrow, contrast). They are diagnostic locations chosen for class coverage.
+
+## Key outputs
+
+Every figure below is taken from the committed tables. Displayed values are rounded; the CSV files retain full precision.
+
+### DSM elevation error (`tables/table_1_dsm_errors.csv`)
+
+Full-core error is the coarsened DSM minus the native 0.5 m reference, after repeating the coarse map onto native 0.5 m support (`n` = 1,000,994 pixels).
+
+| Resolution | MAE (m) | RMSE (m) |
+|---|---:|---:|
+| 1 m | 1.46 | 4.98 |
+| 5 m | 5.09 | 10.87 |
+| 30 m | 16.72 | 24.35 |
+
+At the 15 B footway checkpoints, mean bias is **+1.84 m** at 1 m, **+15.05 m** at 5 m and **+21.97 m** at 30 m. At the five A roof checkpoints, 30 m bias is **−39.04 m**. Native-resolution error is zero by construction.
+
+### Sky view factor (`tables/table_2_svf.csv`, `tables/table_3_svf_screening.csv`)
+
+S uses all 15 B points. F excludes points buried in the coarser surface (F *n* = 12 at 1 m, 4 at 5 m, and 0 at 30 m).
+
+| Scenario | Resolution | \|ΔSVF\| > 0.05 | Max \|ΔSVF\| | Spearman ρ with 0.5 m |
+|---|---|---:|---:|---:|
+| S | 1 m | 5/15 | 0.198 | 0.786 |
+| S | 5 m | 13/15 | 0.704 | −0.114 |
+| S | 30 m | 15/15 | 0.86 | 0.121 |
+| F | 1 m | 0/12 | 0.038 | 0.972 |
+| F | 5 m | 2/4 | 0.067 | 1.0 |
+| F | 30 m | undefined | undefined | undefined |
+
+For S, the three lowest-SVF 0.5 m points are retained as 2/3 at 1 m and 1/3 at 5 m and 30 m.
+
+### Street-level shade (`tables/shade_metrics.csv`, `tables/regret_existing.csv`)
+
+June, policy `all_points`, point sampling, 09:00–17:00. Domain mean sunlit fraction on the 0.5 m reference is **0.536**. Coarsening raises that mean by **7.12%** at 1 m, **24.58%** at 5 m and **77.75%** at 30 m. Spearman ρ of checkpoint sunlit fraction against the 0.5 m reference is **0.886**, **0.273** and **0.187**. The five most shaded checkpoints overlap the reference set by **4/5**, **2/5** and **1/5**. June most-shaded selection regret is **15.3%**, **27.8%** and **36.1%**.
+
+### Fixed-budget upgrade (`tables/hybrid_fair_ci.csv`; record in [`docs/heldout_upgrade_test_record.md`](docs/heldout_upgrade_test_record.md))
+
+On 200 held-out outdoor cells, policy `all_points`, the 20% morphology upgrade has most-shaded regret **1.6%** (95% interval 0.3–3.7), against **4.3%** (2.1–8.6) with no upgrade. Under the stricter non-overlapping-interval rule recorded after the results were inspected, no upgrade share passes. The paired comparison is reported as a direction of improvement only.
+
+## Limitations
+
+- The 15 B checkpoints were purposively selected.
+- The pilot covers one district (Mong Kok).
+- Inputs are 2.5D DSMs, with one surface height per plan cell.
+- The 0.5 m DSM is a high-resolution reference rather than ground truth.
+- This pilot does not model Tmrt or UTCI, and it does not estimate intervention benefit.
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| `scripts/prepare_cedd_rasters.py` | Mosaic, clip and QA of the CEDD DSM/DTM tiles |
+| `docs/RASTER_QA.md`, `reports/raster_qa.json` | Raster quality-assurance reports |
+| `src/`, `notebooks/` | Resampling, pre-SVF setup, and the SVF/shade pilot notebooks |
+| `scripts/umep_shadow_headless.py` | Scripted UMEP Daily Shadow Pattern workflow |
+| `scripts/shade_extract_metrics.py` | Shade metrics at the B checkpoints |
+| `scripts/fair_upgrade_test.py` | Held-out targeted-upgrade test |
+| `tables/` | Pilot result tables |
+| `figures/` | PDF and SVG figures |
+| `data/verification/` | Checkpoint, SVF and provenance records |
+| `config/` | Study-area, domain and run protocols |
+
+## Reproduction
+
+Large raw CEDD LiDAR ZIP files are gitignored. Obtain the 18 archives listed in [`data/raw/cedd/SHA256SUMS.txt`](data/raw/cedd/SHA256SUMS.txt) from the CEDD/CSDI sources below, then extract each GeoTIFF to `data/raw/cedd/extracted/{dsm,dtm}/<tile>/`.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-svf.txt
-```
-
-Raw data, processed rasters and sample TIFFs stay local under the publishing
-safeguard that excludes all ZIP and TIFF files. The script never writes to
-`data/raw`; it verifies source TIFF SHA-256 hashes before and after processing.
-
-### Analysis records (added 30 Oct 2026)
-
-- [Held-out targeted-upgrade test record](docs/heldout_upgrade_test_record.md): question, provenance with sha256, selection rule, metrics, post-hoc pass rule, results, deviations, limitations and reproduction commands; local raster/mask hashes in `docs/heldout_upgrade_test_manifest.sha256`.
-- [Figure 2 (pilot) provenance](figures/figure2/README.md): script, data table and outputs, built 29 Oct 2026 on a separate workstation from `tables/*.csv`.
-
-## Pilot outputs
-
-The Mong Kok pilot reports DSM elevation error, SVF change and shade metrics
-at four input resolutions, with a held-out targeted-upgrade test record in
-[`docs/heldout_upgrade_test_record.md`](docs/heldout_upgrade_test_record.md)
-and figure provenance in [`figures/figure2/README.md`](figures/figure2/README.md).
-Vector and PDF figures are under `figures/`; PNG exports remain local.
-
-## Proposed study area
-
-Mong Kok, Hong Kong.
-
-Coordinate system: WGS84, EPSG:4326.
-Bounding-box order: [west longitude, south latitude, east longitude, north latitude].
-
-Acquisition area, approximately 1 km × 1 km:
-
-[114.16464, 22.31480, 114.17436, 22.32380]
-
-Core analysis area, approximately 500 m × 500 m:
-
-[114.16707, 22.31705, 114.17193, 22.32155]
-
-These geographic rectangles record the original approximate selection.
-The authoritative EPSG:2326 envelopes are in `config/study_area.json`;
-processing snaps them outward to native pixel edges (see the QA report).
-The surrounding acquisition area supplies context for buildings outside the core.
-The final SVF buffer distance will require checking.
-
-## Proposed data
-
-- CEDD LiDAR-derived DSM: candidate surface reference
-- DTM / terrain: ground elevations
-- LandsD 3D-BIT00: candidate building geometry and terrain
-- Optional coarse elevation product for comparison
-
-Native resolution, survey dates, coordinate systems, vertical datums,
-geometry classes and licences must be verified before analysis.
-
-## Planned tools
-
-Python, Jupyter, pandas, matplotlib, rasterio/GDAL and QGIS/UMEP.
-The raster-preparation Python environment is installed in `.venv/`.
-
-## Data sources
-
-- CEDD LiDAR information:
-  https://www.ginfo.cedd.gov.hk/geoopendata/eng/LIDAR.aspx
-- CEDD Spatial Data Portal:
-  https://sdportal.cedd.gov.hk/
-- LandsD open geospatial data:
-  https://www.landsd.gov.hk/en/spatial-data/open-data.html
-- CSDI Portal:
-  https://portal.csdi.gov.hk/
-- 3D Spatial Data API documentation:
-  https://portal.csdi.gov.hk/csdi-webpage/apidoc/3d-spatial-data-api
-
-## Project folders
-
-- data/raw/: original downloads, stored locally
-- data/processed/: derived datasets, stored locally
-- data/sample/: small examples only if redistribution is permitted
-- notebooks/: analysis notebooks
-- figures/: exported figures
-
-See data/README.md for acquisition status and licence notes.
-
-## Method notes
-
-A terrain-only elevation model omits the buildings needed for street-canyon SVF.
-
-A DSM includes above-ground surfaces such as roofs and vegetation.
-A DTM represents terrain, subject to the provider's product definition.
-
-Resampling one DSM tests resolution sensitivity.
-Comparing separate products may also introduce differences in survey date,
-vegetation, geometry and processing.
-
-Upsampling a coarse raster does not restore missing fine detail.
-The reference DSM is not error-free ground truth.
-
-## Rerunning the shade pipeline
-
-Protocol: `config/shade_run_config.json` (UMEP Daily Shadow Pattern, 21 Jun 2026,
-UTC+8, no DST, 30-min steps, window 09:00–17:00 inclusive = 17 steps,
-surface DSM only: no vegetation, no wall shadows). Value convention: 1 = sunlit, 0 = shade.
-A December variant is in `config/shade_run_config_dec.json`.
-
-Inputs: `data/processed/pre_svf/dsm_{0p5m,1m,5m,30m}.tif` and
-`data/verification/observers_pre_svf.csv`. These DSMs are written by `src/pre_svf.py`,
-which calls `block_mean` from `src/p5_block_mean.py` (valid-only block mean of the
-0.5 m CEDD DSM). Raw data and DSMs are read-only.
-
-1. Shade rasters. The original runs used the QGIS GUI and sit in
-   `data/processed/shade/{tag}/` (`Shadow_YYYYMMDD_HHMM_LST.tif`,
-   `shadow_fraction_on_YYYYMMDD.tif`). `scripts/umep_shadow_headless.py` runs UMEP's own,
-   unchanged functions (parsed from the installed `processing_umep` plugin under
-   `~/Library/Application Support/QGIS`) without opening QGIS.
-   Check it still reproduces the GUI bit for bit (exit 0 = all steps identical;
-   writes only to a temp folder):
-
-       .venv/bin/python scripts/umep_shadow_headless.py --validate 5m
-
-   Repeat for `0p5m`, `1m` and `30m`. To run a new DSM, write to a new folder,
-   not over the GUI outputs:
-
-       .venv/bin/python scripts/umep_shadow_headless.py --dsm IN.tif --out DIR --date 2026-06-21
-
-2. Metrics. Sample the 15 B points and score each resolution against 0.5 m:
-
-       .venv/bin/python scripts/shade_extract_metrics.py --selftest   # synthetic, temp dir only
-       .venv/bin/python scripts/shade_extract_metrics.py              # --source auto
-
-   `--source auto` prefers the per-step rasters filtered to 09:00–17:00; the UMEP daily
-   fraction (`--source fraction`) averages all daylight steps and is labelled
-   `window=daylight_all`. Outputs: `tables/shade_points.csv`, `tables/shade_metrics.csv`,
-   `figures/shade/`. Optional flags: `--v2` (relocated points + bootstrap CIs, `*_v2`
-   tables), `--hybrid` (`tables/hybrid_metrics.csv`), `--regret-existing`; use
-   `--config config/shade_run_config_dec.json` for December (existing outputs: `tables/shade_dec_points.csv`, `tables/shade_dec_metrics.csv`).
-
-## Reproducing the prepared analyses
-
-Review the mapped 48 core outliers before interpreting local height differences.
-
-Raster preparation (requires the local source GeoTIFFs; raw rasters stay untracked):
-
-```bash
 .venv/bin/python scripts/prepare_cedd_rasters.py
 ```
 
-Elevation comparison, pre-SVF setup and the SVF/shade pilot are in
-`notebooks/01_dem_resample_compare.ipynb`, `notebooks/02_pre_svf_setup.ipynb` and
-`notebooks/03_svf_S_F.ipynb`. Rebuild the saved SVF notebook outputs with
-`PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/run_svf_notebook.py`.
-Tabular pilot outputs are under [`tables/`](tables/). Vector and PDF figures are
-under `figures/`. Shade extraction is documented above; the held-out upgrade
-record is [`docs/heldout_upgrade_test_record.md`](docs/heldout_upgrade_test_record.md).
-How the published verification files relate to the frozen private originals is
-recorded in [`data/verification/PUBLIC_EXPORT_PROVENANCE.md`](data/verification/PUBLIC_EXPORT_PROVENANCE.md).
+The raster script exits 0 when acceptance checks pass. It never writes to `data/raw`.
 
-## Data licensing
+Notebook records:
 
-Source data retain their providers' terms.
-Check redistribution permission before publishing any data sample.
+- [`notebooks/01_dem_resample_compare.ipynb`](notebooks/01_dem_resample_compare.ipynb) — elevation comparison
+- [`notebooks/02_pre_svf_setup.ipynb`](notebooks/02_pre_svf_setup.ipynb) — analysis domain and observers
+- [`notebooks/03_svf_S_F.ipynb`](notebooks/03_svf_S_F.ipynb) — SVF scenarios S and F
+
+The SVF engine uses a separate environment described in [`docs/svf_methods.md`](docs/svf_methods.md) and [`requirements-svf-engine.txt`](requirements-svf-engine.txt). Rebuild saved SVF notebook outputs with:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python scripts/run_svf_notebook.py
+```
+
+Shade protocol: [`config/shade_run_config.json`](config/shade_run_config.json) (21 June 2026, UTC+8, 09:00–17:00). A December variant is in [`config/shade_run_config_dec.json`](config/shade_run_config_dec.json). After local DSMs exist:
+
+```bash
+.venv/bin/python scripts/umep_shadow_headless.py --validate 5m
+.venv/bin/python scripts/shade_extract_metrics.py --selftest
+.venv/bin/python scripts/shade_extract_metrics.py
+```
+
+Held-out upgrade commands are in [`docs/heldout_upgrade_test_record.md`](docs/heldout_upgrade_test_record.md). Public verification provenance is in [`data/verification/PUBLIC_EXPORT_PROVENANCE.md`](data/verification/PUBLIC_EXPORT_PROVENANCE.md).
+
+## Study area and data
+
+Site: Mong Kok, Hong Kong. Analysis CRS: EPSG:2326. Authoritative projected envelopes are in [`config/study_area.json`](config/study_area.json). Approximate WGS84 boxes:
+
+- Acquisition area, about 1 km × 1 km: `[114.16464, 22.31480, 114.17436, 22.32380]`
+- Core analysis area, about 500 m × 500 m: `[114.16707, 22.31705, 114.17193, 22.32155]`
+
+The SVF domain uses a requested 240 m buffer around the core (`config/domain_spec.json`). Buffer diagnostics are in [`data/verification/svf_buffer_convergence.csv`](data/verification/svf_buffer_convergence.csv) and [`docs/svf_methods.md`](docs/svf_methods.md).
+
+Sources:
+
+- CEDD LiDAR: https://www.ginfo.cedd.gov.hk/geoopendata/eng/LIDAR.aspx
+- CEDD Spatial Data Portal: https://sdportal.cedd.gov.hk/
+- LandsD open geospatial data: https://www.landsd.gov.hk/en/spatial-data/open-data.html
+- CSDI Portal: https://portal.csdi.gov.hk/
+
+Source data retain the providers’ terms. See [`data/README.md`](data/README.md).
+
+## Licence
+
+Code and documentation in this repository are released under the MIT Licence. See [`LICENSE`](LICENSE).
