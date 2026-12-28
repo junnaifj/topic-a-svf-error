@@ -19,7 +19,8 @@ Documentation was edited so that wording matches that distinction, so that stale
 "SVF has not yet been calculated" text does not contradict the completed pilot,
 so that newly introduced machine-specific paths are portable, and so that
 unpublished local git identifiers are not presented as public commit links.
-None of those edits recalculates a numeric result.
+A later documentation revision rewrote `README.md` for supervisor review and
+updated stale status notes. None of those edits recalculates a numeric result.
 
 The full original CSV and the private git history remain only on the local
 `main` branch and its backup. They are not part of this public export.
@@ -64,7 +65,7 @@ the private originals.
 |---|---|---|
 | `data/verification/checkpoints_verification.csv` | `77fbd2cbf49aa73a4da9847cb6be37f30af82a1ae91d268882014707a79d27b0` | `e96d4110f60ed41a84b0bf2853a02a0864eeca36c58132ce14811e4ade4ecc15` |
 | `data/verification/README.md` | `03786d368a6a0baff31cb4e84ca34ef9a0ade2df0bce5a2504f34aeed2132ccf` | `23090c09ea345d3bc0fa9171178c86fb167b9dbdcebc9433d5ca7b0b448cdae2` |
-| `README.md` | `e84079801f9c5d8433d1e1de22983054f72b00cfdf647bb9373b6e10806b7956` | `45820d7acf08f1a5fadd71f57b9553378d6e3aa4f47e1ff84990f20f10cb6b98` |
+| `README.md` | `e84079801f9c5d8433d1e1de22983054f72b00cfdf647bb9373b6e10806b7956` | `bf63789219fda50282d86b6116a0cb1a618a8d9f23ba4a5bf0b0d645953279cc` |
 
 The public `scripts/make_figure2_pilot_v1.py` docstring was edited only to
 remove unpublished git identifiers. Frozen private original sha256:

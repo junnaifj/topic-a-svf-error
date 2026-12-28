@@ -3,8 +3,8 @@
   "see_also": "data/verification/PUBLIC_EXPORT_PROVENANCE.md",
   "note": "Current sha256 values of the published files listed here. Historical hashes and true/false flags inside data/verification/svf_integrity.json and data/verification/pilot_v1_qa.json are frozen evidence of the private originals and must not be read as a live check of this export. Original computations were not rerun. Local raw rasters listed in the frozen integrity record are absent from the public tree by design. The published verification CSV differs from the private original only by omitting the checked_by identity column.",
   "public_file_sha256": {
-    "README.md": "45820d7acf08f1a5fadd71f57b9553378d6e3aa4f47e1ff84990f20f10cb6b98",
-    "data/verification/PUBLIC_EXPORT_PROVENANCE.md": "9cfd6257e5961f1d92b80d11a03bc844a69b1d76fabaefd541dd811799ab1649",
+    "README.md": "bf63789219fda50282d86b6116a0cb1a618a8d9f23ba4a5bf0b0d645953279cc",
+    "data/verification/PUBLIC_EXPORT_PROVENANCE.md": "37cbfd46d5bce87b65245690d0693ba1869767decf747c57c6273ccedd87897a",
     "data/verification/README.md": "23090c09ea345d3bc0fa9171178c86fb167b9dbdcebc9433d5ca7b0b448cdae2",
     "data/verification/checkpoints_verification.csv": "e96d4110f60ed41a84b0bf2853a02a0864eeca36c58132ce14811e4ade4ecc15",
     "data/verification/svf_integrity.json": "80396e14fd633855540bdc7e5dffcfe674bdf3b0dfba660d200e6dfe9e00f71a",

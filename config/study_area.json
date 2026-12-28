@@ -1,6 +1,6 @@
 {
   "site": "Mong Kok, Hong Kong",
-  "status": "Round 3 data prepared; acceptance uses >99% of valid core pixels with DSM \u2265 DTM \u2212 0.3 m; see docs/RASTER_QA.md",
+  "status": "Mong Kok pilot complete; raster acceptance uses >99% of valid core pixels with DSM \u2265 DTM \u2212 0.3 m; see docs/RASTER_QA.md",
   "bbox_crs": "EPSG:4326",
   "bbox_order": [
     "west",
@@ -27,7 +27,7 @@
     "north": 820531.27,
     "note": "Authoritative Round 3 acquisition envelope; supersedes approximate earlier conversion."
   },
-  "planned_analysis_crs": "EPSG:2326",
+  "analysis_crs": "EPSG:2326",
   "analysis_envelopes_epsg2326": {
     "acquisition": [
       835007.46,

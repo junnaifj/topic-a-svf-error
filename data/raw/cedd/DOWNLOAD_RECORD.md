@@ -20,7 +20,7 @@
 
 ## How tiles were selected (no geodata.gov.hk)
 
-`geodata.gov.hk` DNS/TLS failed from the research box and the user’s Mac on 2026-10-23.
+`geodata.gov.hk` DNS/TLS failed from the download workstation on 2026-10-23.
 
 Instead:
 
@@ -52,7 +52,7 @@ Same TILE_NAME set for DSM and DTM:
 
 ## Checksums
 
-See `SHA256SUMS.txt` in this directory (18 ZIP files). Checksums completed on the box on 2026-10-23.
+See `SHA256SUMS.txt` in this directory (18 ZIP files). Checksums completed on 2026-10-23.
 
 ## Do not commit rasters to GitHub
 

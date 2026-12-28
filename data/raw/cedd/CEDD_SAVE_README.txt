@@ -1,17 +1,18 @@
-CEDD 2020 LiDAR DSM/DTM tiles for Topic A (Mong Kok pilot)
+CEDD 2020 LiDAR DSM/DTM tiles for the Mong Kok pilot
 
-Save location (outside iCloud):
-  ~/Downloads/phd-topic-a-svf-working-20261024/data/raw/cedd/
+Keep original ZIP archives and extracted GeoTIFFs local. Do not commit them.
 
-Put DSM ZIPs in:  .../cedd/dsm/
-Put DTM ZIPs in:  .../cedd/dtm/
-Checksums:        .../cedd/SHA256SUMS.txt  (already there; overwrite with this copy if needed)
+Place files as follows, relative to the repository root:
 
-Filenames must match SHA256SUMS exactly, e.g.
+  data/raw/cedd/dsm/          DSM ZIP archives
+  data/raw/cedd/dtm/          DTM ZIP archives
+  data/raw/cedd/extracted/dsm/<stem>/
+  data/raw/cedd/extracted/dtm/<stem>/
+
+Checksums: data/raw/cedd/SHA256SUMS.txt
+
+Filenames must match SHA256SUMS exactly, for example:
   11NW14C(e834n820,e835n821).zip
 
-Then unzip each into:
-  .../cedd/extracted/dsm/<stem>/
-  .../cedd/extracted/dtm/<stem>/
-
-Verify:  shasum -a 256 -c SHA256SUMS.txt
+Verify from data/raw/cedd/:
+  shasum -a 256 -c SHA256SUMS.txt

@@ -44,7 +44,10 @@ match. Original source-project files are hashed before/after to verify that the
 pipeline did not change them. Data and reports containing large rasters are
 kept out of the Git commit; commit these scripts and dependency documentation.
 
-For SVF, compute using the acquisition raster and crop the resulting SVF to the
-core. Do not compute SVF using only the core raster. The adequacy of the outer
-buffer and the vertical datum still require research checks. Negative DSM-DTM
-differences are reported and never automatically clamped or corrected.
+For SVF, compute using a domain that includes surrounding obstacles and crop the
+resulting SVF to the core. Do not compute SVF using only the core raster. The
+completed pilot uses a requested 240 m buffer (`config/domain_spec.json`); buffer
+diagnostics are in `data/verification/svf_buffer_convergence.csv` and
+`docs/svf_methods.md`. Vertical datum and accuracy have not been independently
+verified. Negative DSM-DTM differences are reported and never automatically
+clamped or corrected.

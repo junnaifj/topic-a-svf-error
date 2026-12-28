@@ -1,5 +1,7 @@
 # P5 重采样中文教程 / Resampling tutorial
 
+> **Later-stage note (2026).** This tutorial records the P5 resampling stage only. SVF, shade and the held-out upgrade test were completed afterwards; see the repository `README.md`, `docs/svf_methods.md` and `tables/`. Statements below that SVF had not yet been calculated describe that earlier stage.
+
 ## 0 Overview
 
 日期：2026-10-26。中文为主，关键术语保留 English。

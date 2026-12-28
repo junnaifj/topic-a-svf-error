@@ -1,6 +1,6 @@
 # Pre-SVF setup record
 
-Date: 2026-10-27 (HKT). No SVF calculation. Headless UMEP audit skipped by instruction; no code-signing changes. Observer-height capability remains unaudited in this stage.
+Date: 2026-10-27 (HKT). This record covers pre-SVF setup only. SVF was calculated afterwards; see [svf_methods.md](svf_methods.md). Headless UMEP audit was skipped at this stage; no code-signing changes.
 
 ## Reproduction
 
@@ -63,4 +63,4 @@ Exact native point nDSM range: -0.022730827332 to 0.152272701263 m. `['B_open_03
 
 ## Limits
 
-The chosen buffer has not passed a horizon-convergence check. DSM/DTM are representations rather than independent truth. Desktop-only checkpoint verification and temporal mismatch remain limitations. Buried coarse-grid receptors cannot silently be treated as valid external-air pedestrian SVFs. No SVF bias or observer-height support is established by this setup.
+This setup stage did not itself compute SVF. Buffer diagnostics from the later SVF run are in `data/verification/svf_buffer_convergence.csv` and `docs/svf_methods.md`. DSM/DTM are representations rather than independent truth. Desktop-only checkpoint verification and temporal mismatch remain limitations. Buried coarse-grid receptors cannot be treated as valid external-air pedestrian SVFs.

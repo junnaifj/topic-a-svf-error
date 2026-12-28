@@ -1,41 +1,24 @@
-# Processing status: waiting for local rasters
+# Processing status: Mong Kok pilot complete
 
-Original project: `/Users/junnai/Documents/phd-topic-a-svf-error`
+The CEDD 2020 DSM/DTM rasters for the Mong Kok pilot have been prepared, checked and used for the SVF, shade and targeted-upgrade analyses recorded in this repository.
 
-Working root: `/Users/junnai/Downloads/phd-topic-a-svf-working-20261024`
+## Completed work
 
-The source project contains CEDD download records, SHA-256 hashes and tile indexes,
-but no ZIP/TIFF raster files. Its DSM and DTM folders contain only .gitkeep.
-All 23 original non-Git files match the initial hash baseline. No original
-files were edited, moved or deleted. A duplicate is under source_snapshot/.
+- Nine DSM and nine DTM tiles covering the Mong Kok acquisition area were mosaicked and clipped.
+- Raster quality assurance passed. See [RASTER_QA.md](RASTER_QA.md) and [`reports/raster_qa.json`](../reports/raster_qa.json).
+- DSM surfaces at 0.5 m, 1 m, 5 m and 30 m were used for SVF, June and December shade, and the held-out targeted-upgrade test.
+- Tabular results are in [`tables/`](../tables/). Methods are in [`svf_methods.md`](svf_methods.md), [`pre_svf_setup.md`](pre_svf_setup.md) and [`heldout_upgrade_test_record.md`](heldout_upgrade_test_record.md).
 
-The preprocessing script and isolated Python dependencies are ready. Local-only
-preflight correctly stops when the 18 required archives are absent. No full
-mosaics or clips have been produced. One recovered DSM archive and its extracted
-TIFF are retained separately from the original project; its metadata was verified
-as EPSG:2326, 0.5 m resolution and NoData -9999. Incomplete recovery files and
-package-download caches were removed. No original raw data were deleted.
+## Local data
 
-## Continue once actual tile archives are available
-
-Put **copies** of all 9 DSM and 9 DTM archives into the corresponding folders in
-source_snapshot/data/raw/cedd/. Keep the original files in their existing location.
-Then run from this working root, choosing a new analysis-output folder:
+Raw CEDD ZIP archives and derived GeoTIFFs are gitignored. They are required only to rerun raster preparation. Place extracted source GeoTIFFs under `data/raw/cedd/extracted/{dsm,dtm}/<tile>/`, then run:
 
 ```bash
-/private/tmp/svf-preprocess-env/bin/python scripts/prepare_cedd_rasters.py --source-project source_snapshot --work-dir analysis
+.venv/bin/python scripts/prepare_cedd_rasters.py
 ```
 
-The temporary Python environment is retained for continuation, not deleted as cache.
-Its path is machine-specific. requirements-svf.txt documents how to rebuild it.
+Checksums for the original ZIP archives are in [`data/raw/cedd/SHA256SUMS.txt`](../data/raw/cedd/SHA256SUMS.txt). Download notes are in [`data/raw/cedd/DOWNLOAD_RECORD.md`](../data/raw/cedd/DOWNLOAD_RECORD.md).
 
-The script will write two mosaics and four clips into analysis/data/processed/.
-It reports CRS, resolution, NoData, exact snapped extents and coverage, and requires
-full valid coverage in both clips. DSM and DTM remain separate and grid-aligned.
-Use acquisition rasters for SVF computation, then crop the SVF result to the core.
+## Current machine-readable status
 
-## Visual
-
-figures/processing_overview.png shows actual indexed tile footprints and the
-configured analysis boxes. It is a coverage/workflow illustration, not an
-elevation map or computed pilot figure.
+[`reports/current_status.json`](../reports/current_status.json) records that the Mong Kok pilot analyses in this repository are complete.
